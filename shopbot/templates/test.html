@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Phone Consultant - Chatbot Tư Vấn Điện Thoại</title>
+
+    <!-- Load font awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+      }
+
+      .chatbot-container {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 800px;
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .chatbot-container.minimized {
+        width: 60px;
+        height: 60px;
+        max-width: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .chatbot-container {
+          max-width: calc(100vw - 40px);
+          width: calc(100vw - 40px);
+          height: 500px;
+        }
+
+        .chatbot-container.minimized {
+          width: 50px;
+          height: 50px;
+          max-width: 50px;
+        }
+      }
+
+      .chatbot-container.minimized .chatbot-header,
+      .chatbot-container.minimized .chat-messages,
+      .chatbot-container.minimized .typing-indicator,
+      .chatbot-container.minimized .chat-input-container {
+        display: none;
+      }
+
+      .chatbot-container.minimized .minimize-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-size: 24px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        animation: pulse 2s infinite;
+      }
+
+      .chatbot-container.minimized .minimize-toggle:hover {
+        animation: none;
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      }
+
+      .chatbot-container.minimized .minimize-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      }
+
+      .minimize-toggle {
+        display: none;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 30px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .minimize-toggle:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .chatbot-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .chatbot-header h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .chatbot-header p {
+        opacity: 0.9;
+        font-size: 14px;
+      }
+
+      .status-indicator {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ade80;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .message {
+        max-width: 75%;
+        word-wrap: break-word;
+        animation: fadeInUp 0.3s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .message.user {
+        align-self: flex-end;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 18px 18px 4px 18px;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      }
+
+      .message.bot {
+        align-self: flex-start;
+        background: #f8fafc;
+        color: #1e293b;
+        padding: 12px 16px;
+        border-radius: 18px 18px 18px 4px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .message.bot .phone-card {
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 10px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .phone-card h4 {
+        color: #1e293b;
+        margin-bottom: 8px;
+        font-size: 16px;
+      }
+
+      .phone-specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+
+      .spec-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #dc2626;
+        margin-top: 10px;
+      }
+
+      .typing-indicator {
+        display: none;
+        align-self: flex-start;
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 18px 18px 18px 4px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .typing-dots {
+        display: flex;
+        gap: 4px;
+      }
+
+      .typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #94a3b8;
+        animation: typingBounce 1.5s infinite;
+      }
+
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .chat-input-container {
+        padding: 20px;
+        background: rgba(248, 250, 252, 0.8);
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .chat-input-form {
+        display: flex;
+        gap: 12px;
+      }
+
+      .chat-input {
+        flex: 1;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 24px;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .chat-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .send-button {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 24px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .send-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .send-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .config-panel {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        min-width: 300px;
+      }
+
+      .config-panel h3 {
+        margin-bottom: 15px;
+        color: #1e293b;
+      }
+
+      .config-group {
+        margin-bottom: 15px;
+      }
+
+      .config-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #4b5563;
+      }
+
+      .config-group input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .config-group button {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .welcome-message {
+        text-align: center;
+        color: #64748b;
+        padding: 40px 20px;
+        font-style: italic;
+      }
+
+      @media (max-width: 768px) {
+        .chatbot-container {
+          height: 90vh;
+          margin: 20px 10px;
+        }
+
+        .config-panel {
+          position: relative;
+          margin-bottom: 20px;
+        }
+
+        .phone-specs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="config-panel" id="configPanel">
+      <h3>⚙️ Cấu hình</h3>
+      <div class="config-group">
+        <label>OpenAI API Key:</label>
+        <input type="password" id="apiKey" placeholder="Nhập API key của bạn" />
+      </div>
+      <div class="config-group">
+        <label>Database API URL:</label>
+        <input
+          type="text"
+          id="dbUrl"
+          placeholder="http://yourapi.com/phones"
+          value="demo"
+        />
+      </div>
+      <div class="config-group">
+        <button onclick="saveConfig()">💾 Lưu cấu hình</button>
+        <button onclick="toggleConfig()">✖️ Ẩn</button>
+      </div>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+      <button
+        class="minimize-toggle"
+        id="minimizeToggle"
+        onclick="toggleChatbot()"
+      >
+        <i class="fa fa-minus"></i>
+      </button>
+      <div class="chatbot-header">
+        <h1>🤖 AI Phone Consultant</h1>
+        <p>Tư vấn điện thoại thông minh với AI</p>
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          <span>Online</span>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-message">
+          👋 Xin chào! Tôi là AI tư vấn viên điện thoại. Hãy cho tôi biết bạn
+          đang tìm kiếm loại điện thoại như thế nào?
+        </div>
+      </div>
+
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <form class="chat-input-form" id="chatForm">
+          <input
+            type="text"
+            class="chat-input"
+            id="messageInput"
+            placeholder="Nhập câu hỏi của bạn... (VD: Tôi cần điện thoại chụp ảnh đẹp giá dưới 10 triệu)"
+          />
+          <button type="submit" class="send-button" id="sendButton">
+            <span>Gửi</span> 📤
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Detect embed mode via query param
+      const urlParams = new URLSearchParams(location.search);
+      const isEmbed = urlParams.get("embed") === "1";
+      // Function to toggle chatbot between minimized and expanded states
+      function toggleChatbot() {
+        const container = document.getElementById("chatbotContainer");
+        const toggleBtn = document.getElementById("minimizeToggle");
+
+        if (container.classList.contains("minimized")) {
+          // Expand the chatbot
+          container.classList.remove("minimized");
+          toggleBtn.innerHTML = '<i class="fa fa-minus"></i>';
+          toggleBtn.style.display = "block";
+          // Notify parent page (if embedded)
+          if (isEmbed && window.parent) {
+            window.parent.postMessage(
+              { type: "chatbotState", state: "expanded" },
+              "*"
+            );
+          }
+        } else {
+          // Minimize the chatbot
+          container.classList.add("minimized");
+          toggleBtn.innerHTML = '<i class="fa fa-comments"></i>';
+          toggleBtn.style.display = "flex";
+          // Notify parent page (if embedded)
+          if (isEmbed && window.parent) {
+            window.parent.postMessage(
+              { type: "chatbotState", state: "minimized" },
+              "*"
+            );
+          }
+        }
+      }
+
+      class PhoneChatbot {
+        constructor() {
+          this.apiKey = "";
+          this.dbUrl = "";
+          this.messages = [];
+          this.phoneDatabase = this.createDemoDatabase();
+          this.initializeElements();
+          this.bindEvents();
+          this.loadConfig();
+        }
+
+        createDemoDatabase() {
+          // Data từ SQL Server database của bạn
+          return [
+            {
+              ProductID: 1,
+              Name: "Samsung Galaxy J4+",
+              Company: "Samsung",
+              MaSP: "Sam0",
+              Img: "img/products/samsung-galaxy-j4-plus-pink-400x400.jpg",
+              Price: "3.490.000",
+              PriceNumeric: 3490000,
+              Star: 3,
+              RateCount: 26,
+              PromoName: "tragop",
+              PromoValue: "0",
+              Screen: "IPS LCD, 6.0'', HD+",
+              OS: "Android 8.1 (Oreo)",
+              Camera: "13 MP",
+              CameraFront: "5 MP",
+              CPU: "Qualcomm Snapdragon 425 4 nhân 64-bit",
+              RAM: "2 GB",
+              ROM: "16 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "3300 mAh",
+            },
+            {
+              ProductID: 2,
+              Name: "Xiaomi Mi 8 Lite",
+              Company: "Xiaomi",
+              MaSP: "Xia0",
+              Img: "img/products/xiaomi-mi-8-lite-black-1-600x600.jpg",
+              Price: "6.690.000",
+              PriceNumeric: 6690000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "tragop",
+              PromoValue: "0",
+              Screen: "IPS LCD, 6.26'', Full HD+",
+              OS: "Android 8.1 (Oreo)",
+              Camera: "12 MP và 5 MP (2 camera)",
+              CameraFront: "24 MP",
+              CPU: "Qualcomm Snapdragon 660 8 nhân",
+              RAM: "4 GB",
+              ROM: "64 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 512 GB",
+              Battery: "3300 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 3,
+              Name: "Oppo F9",
+              Company: "Oppo",
+              MaSP: "Opp0",
+              Img: "img/products/oppo-f9-red-600x600.jpg",
+              Price: "7.690.000",
+              PriceNumeric: 7690000,
+              Star: 5,
+              RateCount: 188,
+              PromoName: "giamgia",
+              PromoValue: "500.000",
+              Screen: "LTPS LCD, 6.3'', Full HD+",
+              OS: "ColorOS 5.2 (Android 8.1)",
+              Camera: "16 MP và 2 MP (2 camera)",
+              CameraFront: "25 MP",
+              CPU: "MediaTek Helio P60 8 nhân 64-bit",
+              RAM: "4 GB",
+              ROM: "64 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "3500 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 4,
+              Name: "Nokia 5.1 Plus",
+              Company: "Nokia",
+              MaSP: "Nok0",
+              Img: "img/products/nokia-51-plus-black-18thangbh-400x400.jpg",
+              Price: "4.790.000",
+              PriceNumeric: 4790000,
+              Star: 5,
+              RateCount: 7,
+              PromoName: "giamgia",
+              PromoValue: "250.000",
+              Screen: "IPS LCD, 5.8'', HD+",
+              OS: "Android One",
+              Camera: "13 MP và 5 MP (2 camera)",
+              CameraFront: "8 MP",
+              CPU: "MediaTek Helio P60 8 nhân 64-bit",
+              RAM: "3 GB",
+              ROM: "32 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "3060 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 5,
+              Name: "Samsung Galaxy A8+ (2018)",
+              Company: "Samsung",
+              MaSP: "Sam1",
+              Img: "img/products/samsung-galaxy-a8-plus-2018-gold-600x600.jpg",
+              Price: "11.990.000",
+              PriceNumeric: 11990000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "giamgia",
+              PromoValue: "1.500.000",
+              Screen: "Super AMOLED, 6'', Full HD+",
+              OS: "Android 7.1 (Nougat)",
+              Camera: "16 MP",
+              CameraFront: "16 MP và 8 MP (2 camera)",
+              CPU: "Exynos 7885 8 nhân 64-bit",
+              RAM: "6 GB",
+              ROM: "64 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "3500 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 6,
+              Name: "iPhone X 256GB Silver",
+              Company: "Apple",
+              MaSP: "App0",
+              Img: "img/products/iphone-x-256gb-silver-400x400.jpg",
+              Price: "31.990.000",
+              PriceNumeric: 31990000,
+              Star: 4,
+              RateCount: 10,
+              PromoName: "giareonline",
+              PromoValue: "27.990.000",
+              Screen: "OLED, 5.8'', Super Retina",
+              OS: "iOS 11",
+              Camera: "2 camera 12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A11 Bionic 6 nhân",
+              RAM: "3 GB",
+              ROM: "256 GB",
+              MicroUSB: "Không",
+              Battery: "2716 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 7,
+              Name: "Oppo A3s 32GB",
+              Company: "Oppo",
+              MaSP: "Opp1",
+              Img: "img/products/oppo-a3s-32gb-600x600.jpg",
+              Price: "4.690.000",
+              PriceNumeric: 4690000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "tragop",
+              PromoValue: "0",
+              Screen: "IPS LCD, 6.2'', HD+",
+              OS: "Android 8.1 (Oreo)",
+              Camera: "13 MP và 2 MP (2 camera)",
+              CameraFront: "8 MP",
+              CPU: "Qualcomm Snapdragon 450 8 nhân 64-bit",
+              RAM: "3 GB",
+              ROM: "32 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "4230 mAh",
+            },
+            {
+              ProductID: 8,
+              Name: "Samsung Galaxy J8",
+              Company: "Samsung",
+              MaSP: "Sam2",
+              Img: "img/products/samsung-galaxy-j8-600x600-600x600.jpg",
+              Price: "6.290.000",
+              PriceNumeric: 6290000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "giamgia",
+              PromoValue: "500.000",
+              Screen: "Super AMOLED, 6.0'', HD+",
+              OS: "Android 8.0 (Oreo)",
+              Camera: "16 MP và 5 MP (2 camera)",
+              CameraFront: "16 MP",
+              CPU: "Qualcomm Snapdragon 450 8 nhân 64-bit",
+              RAM: "3 GB",
+              ROM: "32 GB",
+              MicroUSB: "MicroSD, hỗ trợ tối đa 256 GB",
+              Battery: "3500 mAh",
+            },
+            {
+              ProductID: 9,
+              Name: "iPad 2018 Wifi 32GB",
+              Company: "Apple",
+              MaSP: "App1",
+              Img: "img/products/ipad-wifi-32gb-2018-thumb-600x600.jpg",
+              Price: "8.990.000",
+              PriceNumeric: 8990000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "tragop",
+              PromoValue: "0",
+              Screen: "LED-backlit LCD, 9.7''",
+              OS: "iOS 11.3",
+              Camera: "8 MP",
+              CameraFront: "1.2 MP",
+              CPU: "Apple A10 Fusion, 2.34 GHz",
+              RAM: "2 GB",
+              ROM: "32 GB",
+              MicroUSB: "Không",
+              Battery: "Chưa có thông số cụ thể",
+            },
+            {
+              ProductID: 10,
+              Name: "iPhone 7 Plus 32GB",
+              Company: "Apple",
+              MaSP: "App2",
+              Img: "img/products/iphone-7-plus-32gb-hh-600x600.jpg",
+              Price: "17.000.000",
+              PriceNumeric: 17000000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "giareonline",
+              PromoValue: "16.990.000",
+              Screen: "LED-backlit IPS LCD, 5.5'', Retina HD",
+              OS: "iOS 11",
+              Camera: "2 camera 12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A10 Fusion 4 nhân 64-bit",
+              RAM: "3 GB",
+              ROM: "32 GB",
+              MicroUSB: "Không",
+              Battery: "2900 mAh",
+            },
+          ];
+        }
+
+        initializeElements() {
+          this.chatMessages = document.getElementById("chatMessages");
+          this.messageInput = document.getElementById("messageInput");
+          this.sendButton = document.getElementById("sendButton");
+          this.chatForm = document.getElementById("chatForm");
+          this.typingIndicator = document.getElementById("typingIndicator");
+          this.configPanel = document.getElementById("configPanel");
+        }
+
+        bindEvents() {
+          this.chatForm.addEventListener("submit", (e) => this.handleSubmit(e));
+          this.messageInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              this.handleSubmit(e);
+            }
+          });
+        }
+
+        async handleSubmit(e) {
+          e.preventDefault();
+          const message = this.messageInput.value.trim();
+          if (!message) return;
+
+          this.addMessage(message, "user");
+          this.messageInput.value = "";
+          this.showTyping();
+
+          try {
+            const response = await this.getAIResponse(message);
+            this.hideTyping();
+            this.addMessage(response.text, "bot", response.phones);
+          } catch (error) {
+            this.hideTyping();
+            console.error("Error details:", error);
+
+            // Thêm thông báo lỗi chi tiết cho debugging
+            let errorMessage = "Xin lỗi, đã có lỗi xảy ra. ";
+            if (error.message) {
+              errorMessage += `Chi tiết: ${error.message}`;
+            }
+
+            this.addMessage(errorMessage, "bot");
+          }
+        }
+
+        addMessage(text, type, phones = null) {
+          const messageDiv = document.createElement("div");
+          messageDiv.className = `message ${type}`;
+
+          if (phones && phones.length > 0) {
+            messageDiv.innerHTML = `
+                              <div>${text}</div>
+                              ${phones
+                                .map((phone) => this.createPhoneCard(phone))
+                                .join("")}
+                          `;
+          } else {
+            messageDiv.textContent = text;
+          }
+
+          this.chatMessages.appendChild(messageDiv);
+          this.scrollToBottom();
+        }
+        createPhoneCard(phone) {
+          // Format thông tin điện thoại từ database
+          return `
+                          <div class="phone-card">
+                              <h4>📱 ${phone.Name}</h4>
+                              <div class="phone-specs">
+                                  <div class="spec-item">
+                                      <span>📷 Camera:</span>
+                                      <span>${phone.Camera}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🤳 Camera trước:</span>
+                                      <span>${phone.CameraFront}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>💾 Bộ nhớ:</span>
+                                      <span>${phone.ROM}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🧠 RAM:</span>
+                                      <span>${phone.RAM}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🔋 Pin:</span>
+                                      <span>${phone.Battery}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>📺 Màn hình:</span>
+                                      <span>${phone.Screen}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>⚙️ CPU:</span>
+                                      <span>${phone.CPU}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>💿 HĐH:</span>
+                                      <span>${phone.OS}</span>
+                                  </div>
+                              </div>
+                              <div class="price">💰 ${parseInt(
+                                phone.Price.replace(/\./g, "")
+                              ).toLocaleString("vi-VN")} VNĐ</div>
+                              ${
+                                phone.PromoName === "giamgia" &&
+                                phone.PromoValue !== "0"
+                                  ? `<div style="margin-top: 5px; color: #059669; font-size: 14px; font-weight: 500;">
+                                      🏷️ Giảm giá: ${parseInt(
+                                        phone.PromoValue.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ
+                                  </div>`
+                                  : ""
+                              }
+                              ${
+                                phone.PromoName === "giareonline"
+                                  ? `<div style="margin-top: 5px; color: #059669; font-size: 14px; font-weight: 500;">
+                                      💻 Giá online: ${parseInt(
+                                        phone.PromoValue.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ
+                                  </div>`
+                                  : ""
+                              }
+                              ${
+                                phone.PromoName === "tragop"
+                                  ? `<div style="margin-top: 5px; color: #2563eb; font-size: 14px; font-weight: 500;">
+                                      💳 Hỗ trợ trả góp
+                                  </div>`
+                                  : ""
+                              }
+                              <div style="margin-top: 10px; color: #6b7280; font-size: 12px;">
+                                  ${
+                                    phone.Star > 0
+                                      ? `⭐ ${phone.Star}/5 (${phone.RateCount} đánh giá)`
+                                      : "🆕 Sản phẩm mới"
+                                  }
+                              </div>
+                          </div>
+                      `;
+        }
+
+        createCompareCard(phone1, phone2) {
+          return `
+                          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; background: white; border-radius: 12px; padding: 15px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+                              <div style="text-align: center;">
+                                  <h4 style="color: #1e293b; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #667eea;">📱 ${
+                                    phone1.Name
+                                  }</h4>
+                                  <div style="text-align: left;">
+                                      <div class="compare-spec">
+                                          <strong>📷 Camera:</strong><br>${
+                                            phone1.Camera
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🤳 Camera trước:</strong><br>${
+                                            phone1.CameraFront
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>💾 Bộ nhớ:</strong><br>${
+                                            phone1.ROM
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🧠 RAM:</strong><br>${
+                                            phone1.RAM
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🔋 Pin:</strong><br>${
+                                            phone1.Battery
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>📺 Màn hình:</strong><br>${
+                                            phone1.Screen
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>⚙️ CPU:</strong><br>${
+                                            phone1.CPU
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>💿 HĐH:</strong><br>${
+                                            phone1.OS
+                                          }
+                                      </div>
+                                  </div>
+                                  <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+                                      <div class="price">💰 ${parseInt(
+                                        phone1.Price.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ</div>
+                                      ${
+                                        phone1.Star > 0
+                                          ? `<div style="margin-top: 5px; color: #6b7280; font-size: 12px;">⭐ ${phone1.Star}/5 (${phone1.RateCount} đánh giá)</div>`
+                                          : ""
+                                      }
+                                  </div>
+                              </div>
+
+                              <div style="text-align: center;">
+                                  <h4 style="color: #1e293b; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #764ba2;">📱 ${
+                                    phone2.Name
+                                  }</h4>
+                                  <div style="text-align: left;">
+                                      <div class="compare-spec">
+                                          <strong>📷 Camera:</strong><br>${
+                                            phone2.Camera
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🤳 Camera trước:</strong><br>${
+                                            phone2.CameraFront
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>💾 Bộ nhớ:</strong><br>${
+                                            phone2.ROM
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🧠 RAM:</strong><br>${
+                                            phone2.RAM
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>🔋 Pin:</strong><br>${
+                                            phone2.Battery
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>📺 Màn hình:</strong><br>${
+                                            phone2.Screen
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>⚙️ CPU:</strong><br>${
+                                            phone2.CPU
+                                          }
+                                      </div>
+                                      <div class="compare-spec">
+                                          <strong>💿 HĐH:</strong><br>${
+                                            phone2.OS
+                                          }
+                                      </div>
+                                  </div>
+                                  <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+                                      <div class="price">💰 ${parseInt(
+                                        phone2.Price.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ</div>
+                                      ${
+                                        phone2.Star > 0
+                                          ? `<div style="margin-top: 5px; color: #6b7280; font-size: 12px;">⭐ ${phone2.Star}/5 (${phone2.RateCount} đánh giá)</div>`
+                                          : ""
+                                      }
+                                  </div>
+                              </div>
+                          </div>
+                          <style>
+                              .compare-spec {
+                                  margin-bottom: 12px;
+                                  padding: 8px;
+                                  background: #f8fafc;
+                                  border-radius: 6px;
+                                  font-size: 14px;
+                                  line-height: 1.4;
+                              }
+                          </style>
+                      `;
+        }
+
+        createPhoneCard(phone) {
+          // Format thông tin điện thoại từ database
+          return `
+                          <div class="phone-card">
+                              <h4>📱 ${phone.Name}</h4>
+                              <div class="phone-specs">
+                                  <div class="spec-item">
+                                      <span>📷 Camera:</span>
+                                      <span>${phone.Camera}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🤳 Camera trước:</span>
+                                      <span>${phone.CameraFront}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>💾 Bộ nhớ:</span>
+                                      <span>${phone.ROM}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🧠 RAM:</span>
+                                      <span>${phone.RAM}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>🔋 Pin:</span>
+                                      <span>${phone.Battery}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>📺 Màn hình:</span>
+                                      <span>${phone.Screen}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>⚙️ CPU:</span>
+                                      <span>${phone.CPU}</span>
+                                  </div>
+                                  <div class="spec-item">
+                                      <span>💿 HĐH:</span>
+                                      <span>${phone.OS}</span>
+                                  </div>
+                              </div>
+                              <div class="price">💰 ${parseInt(
+                                phone.Price.replace(/\./g, "")
+                              ).toLocaleString("vi-VN")} VNĐ</div>
+                              ${
+                                phone.PromoName === "giamgia" &&
+                                phone.PromoValue !== "0"
+                                  ? `<div style="margin-top: 5px; color: #059669; font-size: 14px; font-weight: 500;">
+                                      🏷️ Giảm giá: ${parseInt(
+                                        phone.PromoValue.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ
+                                  </div>`
+                                  : ""
+                              }
+                              ${
+                                phone.PromoName === "giareonline"
+                                  ? `<div style="margin-top: 5px; color: #059669; font-size: 14px; font-weight: 500;">
+                                      💻 Giá online: ${parseInt(
+                                        phone.PromoValue.replace(/\./g, "")
+                                      ).toLocaleString("vi-VN")} VNĐ
+                                  </div>`
+                                  : ""
+                              }
+                              ${
+                                phone.PromoName === "tragop"
+                                  ? `<div style="margin-top: 5px; color: #2563eb; font-size: 14px; font-weight: 500;">
+                                      💳 Hỗ trợ trả góp
+                                  </div>`
+                                  : ""
+                              }
+                              <div style="margin-top: 10px; color: #6b7280; font-size: 12px;">
+                                  ${
+                                    phone.Star > 0
+                                      ? `⭐ ${phone.Star}/5 (${phone.RateCount} đánh giá)`
+                                      : "🆕 Sản phẩm mới"
+                                  }
+                              </div>
+                          </div>
+                      `;
+        }
+
+        async getAIResponse(userMessage) {
+          try {
+            // Search for relevant phones
+            const relevantPhones = this.searchPhones(userMessage);
+
+            // Create context for AI
+            const phoneContext =
+              relevantPhones.length > 0
+                ? `Dữ liệu điện thoại phù hợp: ${JSON.stringify(
+                    relevantPhones.slice(0, 3)
+                  )}`
+                : "Không tìm thấy điện thoại phù hợp trong database.";
+
+            const systemPrompt = `Bạn là một chuyên viên tư vấn điện thoại thông minh và nhiệt tình.
+                          Nhiệm vụ của bạn là:
+                          1. Tư vấn điện thoại phù hợp với nhu cầu khách hàng
+                          2. Giải thích tại sao những chiếc điện thoại này phù hợp
+                          3. So sánh các tính năng nếu có nhiều lựa chọn
+                          4. Đưa ra lời khuyên dựa trên ngân sách và nhu cầu sử dụng
+
+                          ${phoneContext}
+
+                          Hãy trả lời một cách tự nhiên, thân thiện và chuyên nghiệp.`;
+
+            if (this.apiKey && this.apiKey.trim() !== "") {
+              // Call real OpenAI API
+              const response = await fetch(
+                "https://api.openai.com/v1/chat/completions",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${this.apiKey}`,
+                  },
+                  body: JSON.stringify({
+                    model: "gpt-3.5-turbo",
+                    messages: [
+                      { role: "system", content: systemPrompt },
+                      { role: "user", content: userMessage },
+                    ],
+                    max_tokens: 500,
+                    temperature: 0.7,
+                  }),
+                }
+              );
+
+              if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(
+                  `API request failed: ${response.status} - ${
+                    errorData.error?.message || "Unknown error"
+                  }`
+                );
+              }
+
+              const data = await response.json();
+              return {
+                text: data.choices[0].message.content,
+                phones: relevantPhones.slice(0, 3), // Show max 3 phones
+              };
+            } else {
+              // Demo mode - simulate AI response
+              await new Promise((resolve) => setTimeout(resolve, 1500));
+              return this.getDemoResponse(userMessage, relevantPhones);
+            }
+          } catch (error) {
+            console.error("Error in getAIResponse:", error);
+            throw error;
+          }
+        }
+
+        searchPhones(query) {
+          const searchTerms = query.toLowerCase();
+          const results = this.phoneDatabase
+            .filter((phone) => {
+              try {
+                // Tìm theo tên sản phẩm
+                if (
+                  phone.Name &&
+                  phone.Name.toLowerCase().includes(searchTerms)
+                )
+                  return true;
+
+                // Tìm theo hãng
+                if (
+                  phone.Company &&
+                  phone.Company.toLowerCase().includes(searchTerms)
+                )
+                  return true;
+
+                // Tìm theo từ khóa hãng
+                if (
+                  searchTerms.includes("samsung") &&
+                  phone.Company === "Samsung"
+                )
+                  return true;
+                if (searchTerms.includes("iphone") && phone.Company === "Apple")
+                  return true;
+                if (searchTerms.includes("apple") && phone.Company === "Apple")
+                  return true;
+                if (
+                  searchTerms.includes("xiaomi") &&
+                  phone.Company === "Xiaomi"
+                )
+                  return true;
+                if (searchTerms.includes("oppo") && phone.Company === "Oppo")
+                  return true;
+                if (searchTerms.includes("nokia") && phone.Company === "Nokia")
+                  return true;
+
+                // Tìm theo khoảng giá bằng từ khóa tiếng Việt
+                if (
+                  searchTerms.includes("rẻ") ||
+                  searchTerms.includes("giá thấp") ||
+                  searchTerms.includes("bình dân")
+                ) {
+                  return phone.PriceNumeric < 7000000; // Dưới 7 triệu
+                }
+                if (
+                  searchTerms.includes("cao cấp") ||
+                  searchTerms.includes("đắt") ||
+                  searchTerms.includes("premium")
+                ) {
+                  return phone.PriceNumeric > 15000000; // Trên 15 triệu
+                }
+                if (
+                  searchTerms.includes("tầm trung") ||
+                  searchTerms.includes("trung bình")
+                ) {
+                  return (
+                    phone.PriceNumeric >= 7000000 &&
+                    phone.PriceNumeric <= 15000000
+                  );
+                }
+
+                // Tìm theo khoảng giá cụ thể
+                const priceMatches = searchTerms.match(
+                  /(\d+)\s*(triệu|tr|million)/
+                );
+                if (priceMatches) {
+                  const priceLimit = parseInt(priceMatches[1]) * 1000000;
+                  if (
+                    searchTerms.includes("dưới") ||
+                    searchTerms.includes("dười") ||
+                    searchTerms.includes("under")
+                  ) {
+                    return phone.PriceNumeric < priceLimit;
+                  }
+                  if (
+                    searchTerms.includes("trên") ||
+                    searchTerms.includes("trện") ||
+                    searchTerms.includes("over")
+                  ) {
+                    return phone.PriceNumeric > priceLimit;
+                  }
+                  // Nếu chỉ nói "5 triệu" thì tìm trong khoảng +/- 1 triệu
+                  return (
+                    phone.PriceNumeric >= priceLimit - 1000000 &&
+                    phone.PriceNumeric <= priceLimit + 1000000
+                  );
+                }
+
+                // Tìm theo tính năng camera
+                if (
+                  searchTerms.includes("camera") ||
+                  searchTerms.includes("chụp ảnh") ||
+                  searchTerms.includes("chup anh") ||
+                  searchTerms.includes("selfie")
+                ) {
+                  return (
+                    (phone.Camera &&
+                      (phone.Camera.includes("12 MP") ||
+                        phone.Camera.includes("16 MP"))) ||
+                    (phone.CameraFront &&
+                      (phone.CameraFront.includes("24 MP") ||
+                        phone.CameraFront.includes("25 MP")))
+                  );
+                }
+
+                // Tìm theo RAM cho gaming
+                if (
+                  searchTerms.includes("gaming") ||
+                  searchTerms.includes("game") ||
+                  searchTerms.includes("chơi game")
+                ) {
+                  return (
+                    phone.RAM &&
+                    (phone.RAM.includes("4 GB") || phone.RAM.includes("6 GB"))
+                  );
+                }
+
+                // Tìm theo dung lượng pin
+                if (
+                  searchTerms.includes("pin") ||
+                  searchTerms.includes("battery") ||
+                  searchTerms.includes("pin lâu")
+                ) {
+                  const batteryCapacity = parseInt(
+                    phone.Battery?.match(/(\d+)/)?.[1] || "0"
+                  );
+                  return batteryCapacity >= 3500; // Pin từ 3500mAh trở lên
+                }
+
+                // Tìm theo hệ điều hành
+                if (searchTerms.includes("android")) {
+                  return phone.OS && phone.OS.toLowerCase().includes("android");
+                }
+                if (
+                  searchTerms.includes("ios") ||
+                  searchTerms.includes("iphone")
+                ) {
+                  return (
+                    (phone.OS && phone.OS.toLowerCase().includes("ios")) ||
+                    phone.Company === "Apple"
+                  );
+                }
+
+                // Tìm theo màn hình
+                if (
+                  searchTerms.includes("màn hình lớn") ||
+                  searchTerms.includes("man hinh lon") ||
+                  searchTerms.includes("big screen")
+                ) {
+                  return (
+                    phone.Screen &&
+                    (phone.Screen.includes("6.") ||
+                      phone.Screen.includes("9.7"))
+                  ); // Màn hình từ 6 inch trở lên
+                }
+
+                // Tìm theo khuyến mãi
+                if (
+                  searchTerms.includes("khuyến mãi") ||
+                  searchTerms.includes("giảm giá") ||
+                  searchTerms.includes("khuyen mai") ||
+                  searchTerms.includes("giam gia") ||
+                  searchTerms.includes("sale")
+                ) {
+                  return (
+                    phone.PromoName === "giamgia" ||
+                    phone.PromoName === "giareonline"
+                  );
+                }
+
+                // Tìm theo trả góp
+                if (
+                  searchTerms.includes("trả góp") ||
+                  searchTerms.includes("tra gop") ||
+                  searchTerms.includes("installment")
+                ) {
+                  return phone.PromoName === "tragop";
+                }
+
+                // Tìm sản phẩm được đánh giá cao
+                if (
+                  searchTerms.includes("được yêu thích") ||
+                  searchTerms.includes("duoc yeu thich") ||
+                  searchTerms.includes("đánh giá cao") ||
+                  searchTerms.includes("popular")
+                ) {
+                  return phone.Star >= 4 || phone.RateCount > 50;
+                }
+
+                // Tìm theo RAM cụ thể
+                if (
+                  searchTerms.includes("ram") ||
+                  searchTerms.includes("memory")
+                ) {
+                  if (
+                    searchTerms.includes("4gb") ||
+                    searchTerms.includes("4 gb")
+                  ) {
+                    return phone.RAM && phone.RAM.includes("4 GB");
+                  }
+                  if (
+                    searchTerms.includes("6gb") ||
+                    searchTerms.includes("6 gb")
+                  ) {
+                    return phone.RAM && phone.RAM.includes("6 GB");
+                  }
+                }
+
+                return false;
+              } catch (error) {
+                console.error("Error filtering phone:", error, phone);
+                return false;
+              }
+            })
+            .sort((a, b) => {
+              // Sắp xếp theo độ phù hợp: sao cao, đánh giá nhiều, giá hợp lý
+              const scoreA = (a.Star || 0) * (a.RateCount || 1);
+              const scoreB = (b.Star || 0) * (b.RateCount || 1);
+              return scoreB - scoreA;
+            });
+
+          return results;
+        }
+
+        getDemoResponse(userMessage, relevantPhones) {
+          try {
+            const searchTerms = userMessage.toLowerCase();
+
+            // Xử lý các câu chào hỏi
+            if (
+              searchTerms.includes("chào") ||
+              searchTerms.includes("hello") ||
+              searchTerms.includes("hi") ||
+              searchTerms.includes("xin chào")
+            ) {
+              return {
+                text: "Chào bạn! Tôi là AI tư vấn viên điện thoại. Tôi có thể giúp bạn tìm kiếm điện thoại phù hợp với nhu cầu và ngân sách. Bạn đang tìm loại điện thoại như thế nào? Ví dụ: chụp ảnh đẹp, chơi game, giá rẻ, hay có thương hiệu ưa thích không?",
+                phones: [],
+              };
+            }
+
+            // Xử lý yêu cầu gợi ý chung
+            if (
+              (searchTerms.includes("gợi ý") ||
+                searchTerms.includes("tư vấn") ||
+                searchTerms.includes("recommend") ||
+                searchTerms.includes("suggest") ||
+                searchTerms.includes("nên mua")) &&
+              relevantPhones.length === 0
+            ) {
+              // Lấy 3 điện thoại bán chạy nhất (có đánh giá cao)
+              const popularPhones = this.phoneDatabase
+                .filter((phone) => phone.Star > 0 || phone.RateCount > 0)
+                .sort((a, b) => b.Star * b.RateCount - a.Star * a.RateCount)
+                .slice(0, 3);
+
+              if (popularPhones.length === 0) {
+                // Nếu không có điện thoại nào có đánh giá, lấy 3 cái đầu
+                popularPhones.push(...this.phoneDatabase.slice(0, 3));
+              }
+
+              return {
+                text: "Dưới đây là những điện thoại bán chạy và được đánh giá tốt nhất hiện tại mà tôi gợi ý cho bạn:",
+                phones: popularPhones,
+              };
+            }
+
+            // Xử lý yêu cầu xem tất cả hoặc danh sách
+            if (
+              searchTerms.includes("tất cả") ||
+              searchTerms.includes("danh sách") ||
+              searchTerms.includes("có gì") ||
+              searchTerms.includes("list") ||
+              searchTerms.includes("show all")
+            ) {
+              return {
+                text: "Đây là một số điện thoại nổi bật trong cửa hàng của chúng tôi:",
+                phones: this.phoneDatabase.slice(0, 3),
+              };
+            }
+
+            // Xử lý yêu cầu giúp đỡ
+            if (
+              searchTerms.includes("giúp") ||
+              searchTerms.includes("help") ||
+              searchTerms.includes("hướng dẫn")
+            ) {
+              return {
+                text: `Tôi có thể giúp bạn tìm điện thoại theo các tiêu chí sau:
+
+      📱 **Thương hiệu**: Samsung, iPhone, Xiaomi, Oppo, Nokia
+      💰 **Mức giá**: rẻ (dưới 7tr), tầm trung (7-15tr), cao cấp (trên 15tr)
+      📷 **Tính năng**: camera đẹp, chơi game, pin lâu, màn hình lớn
+      🎯 **Khuyến mãi**: giảm giá, trả góp
+      💻 **Hệ điều hành**: Android, iOS
+
+      Ví dụ: "Tôi muốn điện thoại Samsung giá dưới 10 triệu" hoặc "Điện thoại chụp ảnh đẹp tầm trung"`,
+                phones: [],
+              };
+            }
+
+            // Xử lý các câu hỏi về giá cả chung
+            if (
+              (searchTerms.includes("bao nhiêu") ||
+                searchTerms.includes("giá") ||
+                searchTerms.includes("price")) &&
+              relevantPhones.length === 0
+            ) {
+              const priceRanges = [
+                {
+                  range: "Dưới 5 triệu",
+                  phones: this.phoneDatabase.filter(
+                    (p) => p.PriceNumeric < 5000000
+                  ),
+                },
+                {
+                  range: "5-10 triệu",
+                  phones: this.phoneDatabase.filter(
+                    (p) =>
+                      p.PriceNumeric >= 5000000 && p.PriceNumeric < 10000000
+                  ),
+                },
+                {
+                  range: "10-20 triệu",
+                  phones: this.phoneDatabase.filter(
+                    (p) =>
+                      p.PriceNumeric >= 10000000 && p.PriceNumeric < 20000000
+                  ),
+                },
+                {
+                  range: "Trên 20 triệu",
+                  phones: this.phoneDatabase.filter(
+                    (p) => p.PriceNumeric >= 20000000
+                  ),
+                },
+              ];
+
+              return {
+                text: `Chúng tôi có điện thoại trong các mức giá sau:
+
+      💚 **${priceRanges[0].range}**: ${priceRanges[0].phones.length} sản phẩm
+      💙 **${priceRanges[1].range}**: ${priceRanges[1].phones.length} sản phẩm
+      💜 **${priceRanges[2].range}**: ${priceRanges[2].phones.length} sản phẩm
+      ❤️ **${priceRanges[3].range}**: ${priceRanges[3].phones.length} sản phẩm
+
+      Bạn quan tâm đến mức giá nào? Tôi sẽ gợi ý những sản phẩm phù hợp nhất!`,
+                phones: [],
+              };
+            }
+
+            // Nếu có sản phẩm phù hợp
+            if (relevantPhones.length > 0) {
+              const responses = [
+                "Dựa trên yêu cầu của bạn, tôi đã tìm thấy những chiếc điện thoại phù hợp nhất:",
+                "Đây là những lựa chọn tốt nhất cho nhu cầu của bạn:",
+                "Tôi khuyên bạn nên xem xét những model này:",
+                "Những chiếc điện thoại này sẽ đáp ứng tốt yêu cầu của bạn:",
+                "Với yêu cầu của bạn, tôi gợi ý những sản phẩm sau:",
+              ];
+
+              const randomResponse =
+                responses[Math.floor(Math.random() * responses.length)];
+
+              return {
+                text: randomResponse,
+                phones: relevantPhones.slice(0, 3),
+              };
+            }
+
+            // Trường hợp không hiểu câu hỏi
+            return {
+              text: `Xin lỗi, tôi chưa hiểu rõ yêu cầu của bạn. Bạn có thể nói cụ thể hơn được không?
+
+      Ví dụ:
+      • "Tôi cần điện thoại chụp ảnh đẹp giá dưới 10 triệu"
+      • "Gợi ý điện thoại Samsung tầm trung"
+      • "Điện thoại nào pin lâu nhất?"
+      • "iPhone giá rẻ nhất là gì?"
+
+      Hoặc gõ "giúp" để xem hướng dẫn chi tiết!`,
+              phones: [],
+            };
+          } catch (error) {
+            console.error("Error in getDemoResponse:", error);
+            return {
+              text: "Xin lỗi, có lỗi trong quá trình xử lý. Vui lòng thử lại.",
+              phones: [],
+            };
+          }
+        }
+
+        showTyping() {
+          this.typingIndicator.style.display = "block";
+          this.sendButton.disabled = true;
+          this.scrollToBottom();
+        }
+
+        hideTyping() {
+          this.typingIndicator.style.display = "none";
+          this.sendButton.disabled = false;
+        }
+
+        scrollToBottom() {
+          setTimeout(() => {
+            this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+          }, 100);
+        }
+
+        loadConfig() {
+          try {
+            const saved = localStorage.getItem("chatbotConfig");
+            if (saved) {
+              const config = JSON.parse(saved);
+              document.getElementById("apiKey").value = config.apiKey || "";
+              document.getElementById("dbUrl").value = config.dbUrl || "demo";
+              this.apiKey = config.apiKey || "";
+              this.dbUrl = config.dbUrl || "";
+            }
+          } catch (error) {
+            console.error("Error loading config:", error);
+          }
+        }
+      }
+
+      function saveConfig() {
+        try {
+          const apiKey = document.getElementById("apiKey").value;
+          const dbUrl = document.getElementById("dbUrl").value;
+
+          localStorage.setItem(
+            "chatbotConfig",
+            JSON.stringify({ apiKey, dbUrl })
+          );
+
+          window.chatbot.apiKey = apiKey;
+          window.chatbot.dbUrl = dbUrl;
+
+          alert("✅ Cấu hình đã được lưu!");
+        } catch (error) {
+          console.error("Error saving config:", error);
+          alert("❌ Có lỗi khi lưu cấu hình!");
+        }
+      }
+
+      function toggleConfig() {
+        const panel = document.getElementById("configPanel");
+        panel.style.display = panel.style.display === "none" ? "block" : "none";
+      }
+
+      // Initialize chatbot when page loads
+      window.addEventListener("load", () => {
+        try {
+          window.chatbot = new PhoneChatbot();
+          const container = document.getElementById("chatbotContainer");
+
+          // If embedded, make background transparent and start based on param
+          if (isEmbed) {
+            document.body.style.background = "transparent";
+            const start = urlParams.get("start");
+            if (start === "expanded") {
+              container.classList.remove("minimized");
+              if (window.parent) {
+                window.parent.postMessage(
+                  { type: "chatbotState", state: "expanded" },
+                  "*"
+                );
+              }
+            } else {
+              container.classList.add("minimized");
+              if (window.parent) {
+                window.parent.postMessage(
+                  { type: "chatbotState", state: "minimized" },
+                  "*"
+                );
+              }
+            }
+          }
+
+          // Hide config panel after 5 seconds if not configured
+          setTimeout(() => {
+            if (!window.chatbot.apiKey) {
+              const panel = document.getElementById("configPanel");
+              panel.style.display = "none";
+            }
+          }, 5000);
+
+          // Auto-minimize chatbot after 10 seconds of inactivity
+          if (!isEmbed) {
+            setTimeout(() => {
+              if (!document.querySelector(".chat-messages .message.user")) {
+                toggleChatbot();
+              }
+            }, 10000);
+          }
+
+          // Click outside to minimize (only when expanded)
+          document.addEventListener("click", (e) => {
+            const container = document.getElementById("chatbotContainer");
+            const toggleBtn = document.getElementById("minimizeToggle");
+
+            if (
+              !container.classList.contains("minimized") &&
+              !container.contains(e.target) &&
+              !toggleBtn.contains(e.target)
+            ) {
+              toggleChatbot();
+            }
+          });
+
+          // Prevent clicks inside chatbot from bubbling up
+          document
+            .getElementById("chatbotContainer")
+            .addEventListener("click", (e) => {
+              e.stopPropagation();
+            });
+        } catch (error) {
+          console.error("Error initializing chatbot:", error);
+          alert("❌ Có lỗi khi khởi tạo chatbot!");
+        }
+      });
+
+      // Add some demo interactions
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.key === "`") {
+          toggleConfig();
+        }
+      });
+    </script>
+  </body>
+</html>

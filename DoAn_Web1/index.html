@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+
+    <title>Thế giới điện thoại</title>
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <!-- Load font awesome icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+      crossorigin="anonymous"
+    />
+
+    <!-- owl carousel libraries -->
+    <link rel="stylesheet" href="js/owlcarousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="js/owlcarousel/owl.theme.default.min.css" />
+    <script src="js/Jquery/Jquery.min.js"></script>
+    <script src="js/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- tidio - live chat -->
+    <!-- <script src="//code.tidio.co/bfiiplaaohclhqwes5xivoizqkq56guu.js"></script> -->
+
+    <!-- our files -->
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/topnav.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/banner.css" />
+    <link rel="stylesheet" href="css/taikhoan.css" />
+    <link rel="stylesheet" href="css/trangchu.css" />
+    <link rel="stylesheet" href="css/home_products.css" />
+    <link rel="stylesheet" href="css/pagination_phantrang.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+
+    <style>
+      .chatbot-link {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1000;
+      }
+
+      .chatbot-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        padding: 12px 16px;
+        border-radius: 25px;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .chatbot-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        color: white;
+        text-decoration: none;
+      }
+
+      .chatbot-button i {
+        font-size: 18px;
+      }
+
+      .chatbot-button span {
+        font-size: 14px;
+      }
+
+      /* Embedded chatbot iframe container */
+      #chatbot-frame-container {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 1001;
+        width: 420px;
+        height: 600px;
+        display: none;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        border-radius: 16px;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      #chatbot-frame-container.minimized {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      #chatbot-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+      }
+    </style>
+    <!-- js -->
+    <script src="data/products.js"></script>
+    <script src="js/classes.js"></script>
+    <script src="js/dungchung.js"></script>
+    <script src="js/trangchu.js"></script>
+  </head>
+
+  <body>
+    <script>
+      addTopNav();
+    </script>
+
+    <section>
+      <script>
+        addHeader();
+      </script>
+
+      <div class="banner">
+        <div class="owl-carousel owl-theme"></div>
+      </div>
+      <!-- End Banner -->
+
+      <img src="img/banners/blackFriday.gif" alt="" style="width: 100%" />
+
+      <br />
+      <div class="companyMenu group flexContain"></div>
+
+      <div class="flexContain">
+        <div class="pricesRangeFilter dropdown">
+          <button class="dropbtn">Giá tiền</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="promosFilter dropdown">
+          <button class="dropbtn">Khuyến mãi</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="starFilter dropdown">
+          <button class="dropbtn">Số lượng sao</button>
+          <div class="dropdown-content"></div>
+        </div>
+
+        <div class="sortFilter dropdown">
+          <button class="dropbtn">Sắp xếp</button>
+          <div class="dropdown-content"></div>
+        </div>
+      </div>
+      <!-- End khung chọn bộ lọc -->
+
+      <div class="choosedFilter flexContain">
+        <a id="deleteAllFilter" style="display: none">
+          <h3>Xóa bộ lọc</h3>
+        </a>
+      </div>
+      <!-- Những bộ lọc đã chọn -->
+      <hr />
+
+      <!-- Mặc định mới vào trang sẽ ẩn đi, nế có filter thì mới hiện lên -->
+      <div class="contain-products" style="display: none">
+        <div class="filterName">
+          <input
+            type="text"
+            placeholder="Lọc trong trang theo tên..."
+            onkeyup="filterProductsName(this)"
+          />
+        </div>
+        <!-- End FilterName -->
+
+        <ul id="products" class="homeproduct group flexContain">
+          <div id="khongCoSanPham">
+            <i class="fa fa-times-circle"></i>
+            Không có sản phẩm nào
+          </div>
+          <!-- End Khong co san pham -->
+        </ul>
+        <!-- End products -->
+
+        <div class="pagination"></div>
+      </div>
+
+      <!-- Div hiển thị khung sp hot, khuyến mãi, mới ra mắt ... -->
+      <div class="contain-khungSanPham"></div>
+    </section>
+    <!-- End Section -->
+
+    <script>
+      addContainTaiKhoan();
+      addPlc();
+    </script>
+
+    <div class="footer">
+      <script>
+        addFooter();
+      </script>
+    </div>
+
+    <i class="fa fa-arrow-up" id="goto-top-page" onclick="gotoTop()"></i>
+
+    <!-- Chatbot Inline -->
+    <div class="chatbot-link" id="chatbot-launcher">
+      <button
+        type="button"
+        class="chatbot-button"
+        onclick="openChatbotInline()"
+      >
+        <i class="fa fa-comments"></i>
+        <span>AI Tư Vấn</span>
+      </button>
+    </div>
+
+    <div id="chatbot-frame-container">
+      <iframe
+        id="chatbot-iframe"
+        src="../shopbot/templates/test.html?embed=1&start=expanded"
+        allowtransparency="true"
+      ></iframe>
+    </div>
+
+    <script>
+      function openChatbotInline() {
+        var container = document.getElementById("chatbot-frame-container");
+        var launcher = document.getElementById("chatbot-launcher");
+        container.style.display = "block";
+        launcher.style.display = "none";
+      }
+
+      // Listen for chatbot state updates from iframe
+      window.addEventListener("message", function (event) {
+        try {
+          var data = event.data || {};
+          if (data.type === "chatbotState") {
+            var container = document.getElementById("chatbot-frame-container");
+            if (data.state === "minimized") {
+              container.classList.add("minimized");
+            } else if (data.state === "expanded") {
+              container.classList.remove("minimized");
+            }
+          }
+        } catch (e) {
+          // no-op
+        }
+      });
+    </script>
+  </body>
+</html>
