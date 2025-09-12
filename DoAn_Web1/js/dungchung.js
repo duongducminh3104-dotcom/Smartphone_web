@@ -128,7 +128,7 @@ function themVaoGioHang(masp, tensp) {
 
   for (var i = 0; i < user.products.length; i++) {
     // check trùng sản phẩm
-    if (user.products[i].ma == masp) {
+    if (user.products[i] && user.products[i].ma == masp) {
       user.products[i].soluong++;
       daCoSanPham = true;
       break;
@@ -372,16 +372,22 @@ function capNhat_ThongTin_CurrentUser() {
 // tính tổng số lượng các sản phẩm của user u truyền vào
 function getTongSoLuongSanPhamTrongGioHang(u) {
   var soluong = 0;
-  for (var p of u.products) {
-    soluong += p.soluong;
+  if (u && u.products) {
+    for (var p of u.products) {
+      if (p && p.soluong) {
+        soluong += p.soluong;
+      }
+    }
   }
   return soluong;
 }
 
 // lấy số lương của sản phẩm NÀO ĐÓ của user NÀO ĐÓ được truyền vào
 function getSoLuongSanPhamTrongUser(tenSanPham, user) {
-  for (var p of user.products) {
-    if (p.name == tenSanPham) return p.soluong;
+  if (user && user.products) {
+    for (var p of user.products) {
+      if (p && p.name == tenSanPham) return p.soluong;
+    }
   }
   return 0;
 }
@@ -635,8 +641,8 @@ function addFooter() {
 
     <!-- ============== Footer ============= -->
     <div class="copy-right">
-        <p><a href="index.html">LDD Phone Store</a> - All rights reserved © 2021 - Designed by
-            <span style="color: #eee; font-weight: bold">group 15th</span></p>
+        <p><a href="index.html">DDM Phone Store</a> - All rights reserved © 2025   - Designed by Minh
+            
     </div>`);
 }
 

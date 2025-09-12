@@ -126,9 +126,10 @@ function changePass() {
         inps[0].focus();
         return;
     }
-    if (inps[1] == '') {
+    if (inps[1].value == '') {
         inps[1].focus();
         alert('Chưa nhập mật khẩu mới !');
+        return;
     }
     if (inps[1].value != inps[2].value) {
         alert('Mật khẩu không khớp');
@@ -167,7 +168,7 @@ function changeInfo(iTag, info) {
                 }
             }
             // Đổi tên trong list đơn hàng
-            if (!currentUser.donhang.length) {
+            if (!currentUser.donhang || !currentUser.donhang.length) {
                 document.getElementsByClassName('listDonHang')[0].innerHTML = `
                     <h3 style="width=100%; padding: 50px; color: green; font-size: 2em; text-align: center"> 
                         Xin chào ` + inp.value + `. Bạn chưa có đơn hàng nào.
@@ -219,7 +220,7 @@ function addTatCaDonHang(user) {
             </h3>`;
         return;
     }
-    if (!user.donhang.length) {
+    if (!user.donhang || !user.donhang.length) {
         document.getElementsByClassName('listDonHang')[0].innerHTML = `
             <h3 style="width=100%; padding: 50px; color: green; font-size: 2em; text-align: center"> 
                 Xin chào ` + currentUser.username + `. Bạn chưa có đơn hàng nào.
@@ -255,7 +256,8 @@ function addDonHang(dh) {
         var masp = dh.sp[i].ma;
         var soluongSp = dh.sp[i].soluong;
         var p = timKiemTheoMa(list_products, masp);
-        var price = (p.promo.name == 'giareonline' ? p.promo.value : p.price);
+        if (!p) continue; // Skip if product not found
+        var price = (p.promo && p.promo.name == 'giareonline' ? p.promo.value : p.price);
         var thoigian = new Date(dh.sp[i].date).toLocaleString();
         var thanhtien = stringToNum(price) * soluongSp;
 

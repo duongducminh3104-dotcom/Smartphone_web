@@ -1,0 +1,378 @@
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-09 20:01:32"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-09 20:01:32"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-09 20:01:32"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-09 20:01:33"}
+{"level":"error","message":"MongoDB connection error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/","reason":{"commonWireVersion":0,"compatible":true,"heartbeatFrequencyMS":10000,"localThresholdMS":15,"logicalSessionTimeoutMinutes":null,"maxElectionId":null,"maxSetVersion":null,"servers":{},"setName":"atlas-5f38ss-shard-0","stale":false,"type":"ReplicaSetNoPrimary"},"service":"ldd-phone-store-api","stack":"MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n    at _handleConnectionErrors (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\mongoose\\lib\\connection.js:816:11)\n    at NativeConnection.openUri (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\mongoose\\lib\\connection.js:791:11)\n    at async connectDB (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:116:18)\n    at async startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:132:3)","timestamp":"2025-09-09 23:33:24"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:17:56"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:17:56"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:17:56"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:17:56"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:26:40"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:26:40"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:26:40"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:26:40"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:28:44"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:28:45"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:28:45"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:28:45"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:36:27"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:36:27"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:36:27"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:36:27"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-10 19:56:27"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 20:03:22"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-10 20:03:22"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-10 20:03:22"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-10 20:03:22"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-10 20:07:52"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:145:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-10 20:07:52"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:08"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:09"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:09"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:09"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:37"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:19:43"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 00:24:55"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 11:54:09"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 11:54:09"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 11:54:09"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 11:54:09"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 11:54:38"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:02:46"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:50:29"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:50:29"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:50:29"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:50:29"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:50:41"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:51:55"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:51:55"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:51:55"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 12:51:55"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:07:23"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:07:23"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:07:23"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:07:23"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:08:15"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 13:15:08"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:29:32"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:29:33"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:29:33"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:29:33"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:50:03"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:50:03"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:50:03"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:50:03"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:55:04"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:55:04"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:55:04"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 20:55:04"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:12:46"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:12:46"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:12:46"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:12:46"}
+{"level":"info","message":"New user registered: testuser1","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:15:08"}
+{"level":"info","message":"User logged in: testuser1","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:18:22"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:19:22"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:21:53"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:26:45"}
+{"level":"info","message":"New user registered: vuduc123","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:45:22"}
+{"level":"info","message":"New user registered: vulong2004","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:50:40"}
+{"level":"info","message":"New user registered: duclong12345","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:56:18"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:57:06"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:57:19"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:57:30"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 21:58:06"}
+{"level":"info","message":"New user registered: hoanglong123","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:03:31"}
+{"level":"info","message":"User logged in: vuduc123","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:12:27"}
+{"level":"info","message":"New user registered: testuser123","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:15:03"}
+{"level":"info","message":"New user registered: testuser1234","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:16:00"}
+{"level":"info","message":"User logged in: testuser1234","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:16:42"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:24:57"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:24:57"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:24:57"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:24:57"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:25:04"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:25:05"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:25:05"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:25:05"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:26:19"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-11 22:26:20"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:30:20"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-11 22:30:20"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:31:38"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:31:38"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:31:38"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:31:38"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:32:24"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:40:03"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:40:44"}
+{"level":"info","message":"New user registered: minh","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:45:03"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:46:16"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:51:02"}
+{"level":"info","message":"New user registered: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:51:48"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 22:59:56"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:01:04"}
+{"level":"info","message":"New user registered: ducminhlong123","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:01:53"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:06:40"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:16:31"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:17:36"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:19:54"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:20:28"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:23:09"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:23:29"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:31:18"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:31:18"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:31:18"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:31:18"}
+{"level":"info","message":"New user registered: haha","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:35:20"}
+{"level":"info","message":"User logged in: haha","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:35:47"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:36:18"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:36:57"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-11 23:36:58"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:37:10"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:37:10"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:37:10"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:37:10"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:37:25"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-11 23:38:04"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 20:25:19"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 20:25:19"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 20:25:19"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 20:25:19"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 20:26:21"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:09:59"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:09:59"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:09:59"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:09:59"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:10:17"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:47:04"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:47:04"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:47:04"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:47:04"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:48:31"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:48:31"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:48:31"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:48:31"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:52:29"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 22:52:29"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:52:45"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 22:52:45"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:54:15"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 22:54:15"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:58:24"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:58:24"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:58:24"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:58:24"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:58:24"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 22:58:25"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 22:59:28"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:157:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 22:59:29"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:00:04"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:05:33"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:05:34"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:05:34"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:05:34"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:06:06"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:06:06"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:06:06"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:06:06"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:07:24"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:07:24"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:07:25"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:07:25"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:07:25"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:07:25"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:08:35"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:08:36"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:08:36"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:08:36"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:09:24"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:09:39"}
+{"level":"info","message":"New user registered: duclong","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:10:20"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:11:51"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:23"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:23"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:23"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:23"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:23"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:14:23"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:32"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:32"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:32"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:32"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:14:32"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:14:33"}
+{"level":"info","message":"New user registered: manhhung","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:15:18"}
+{"level":"info","message":"User logged in: manhhung","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:15:29"}
+{"level":"info","message":"User logged in: manhhung","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:16:19"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:17:48"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:17:48"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:19:32"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:19:32"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:20:10"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:20:10"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:22:31"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:22:31"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:22:31"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:22:31"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:22:52"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:25:45"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:25:45"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:25:45"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:25:45"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:25:46"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:25:46"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:27:29"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:27:29"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:32:11"}
+{"level":"info","message":"Server running on port 3000","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:32:11"}
+{"level":"info","message":"API Documentation: http://localhost:3000/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:32:11"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:32:11"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:06"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:06"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:06"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:06"}
+{"level":"info","message":"User logged in: manhhung","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:20"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:40"}
+{"level":"info","message":"User logged in: manhhung","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:34:53"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:35:18"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:37:07"}
+{"level":"info","message":"New user registered: long","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:38:18"}
+{"level":"info","message":"User logged in: long","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:38:42"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:41:08"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:43:26"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:43:26"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:43:26"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:43:26"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:49:57"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:49:58"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:53:21"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:53:22"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:55:13"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:55:13"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:55:13"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:55:13"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:55:13"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::5501","port":5501,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::5501\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-12 23:55:14"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:56:54"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:56:54"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:56:54"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-12 23:56:54"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:17:49"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:17:49"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:17:49"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:17:49"}
+{"level":"info","message":"New user registered: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:27:04"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:27:21"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:28:54"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:30:18"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:39:11"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:40:48"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:40:49"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:40:49"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:40:49"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:49:56"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:49:57"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:49:57"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:49:57"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:55:36"}
+{"level":"info","message":"Seeded default admin account: admin / admin123","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:55:36"}
+{"level":"info","message":"Server running on port 3000","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:55:36"}
+{"level":"info","message":"API Documentation: http://localhost:3000/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:55:36"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:55:36"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:59:22"}
+{"level":"info","message":"Server running on port 3000","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:59:22"}
+{"level":"info","message":"API Documentation: http://localhost:3000/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:59:22"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 00:59:22"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:01:28"}
+{"address":"::","code":"EADDRINUSE","errno":-4091,"level":"error","message":"Uncaught Exception: listen EADDRINUSE: address already in use :::3000","port":3000,"service":"ldd-phone-store-api","stack":"Error: listen EADDRINUSE: address already in use :::3000\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Function.listen (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\express\\lib\\application.js:635:24)\n    at startServer (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\server.js:165:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","syscall":"listen","timestamp":"2025-09-13 01:01:28"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:03:39"}
+{"level":"info","message":"Server running on port 3000","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:03:39"}
+{"level":"info","message":"API Documentation: http://localhost:3000/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:03:39"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:03:39"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:08:56"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:08:56"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:08:56"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:08:56"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:24"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:24"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:24"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:24"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:28"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:28"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:28"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:09:28"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:10:43"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:10:43"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:10:43"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:10:43"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:12:36"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:12:36"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:12:36"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:12:36"}
+{"level":"error","message":"Admin login error: secretOrPrivateKey must have a value","service":"ldd-phone-store-api","stack":"Error: secretOrPrivateKey must have a value\n    at module.exports [as sign] (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\jsonwebtoken\\sign.js:111:20)\n    at C:\\Users\\ADMIN\\DoAn_Web1\\backend\\routes\\auth.js:262:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2025-09-13 01:18:38"}
+{"level":"error","message":"Admin login error: secretOrPrivateKey must have a value","service":"ldd-phone-store-api","stack":"Error: secretOrPrivateKey must have a value\n    at module.exports [as sign] (C:\\Users\\ADMIN\\DoAn_Web1\\backend\\node_modules\\jsonwebtoken\\sign.js:111:20)\n    at C:\\Users\\ADMIN\\DoAn_Web1\\backend\\routes\\auth.js:262:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2025-09-13 01:24:01"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:36:02"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:36:02"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:36:02"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:36:02"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:03"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:03"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:03"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:04"}
+{"level":"info","message":"MongoDB Connected: localhost","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:09"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:09"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:09"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:39:09"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:00"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:01"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:01"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:01"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:23"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:56:53"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:57:00"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:58:47"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:59:19"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 01:59:53"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:00:42"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:00:53"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:01:04"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:01:20"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:01:46"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:01:57"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:02:23"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:02:23"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:02:23"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:02:23"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:03:35"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:03:46"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:04:12"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:04:55"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:05:24"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:05:25"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:05:25"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:05:25"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:07:40"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:07:41"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:07:41"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:07:41"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:49"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:49"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:49"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:49"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:52"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:53"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:53"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:08:53"}
+{"level":"info","message":"MongoDB Connected: ac-8hlqo9k-shard-00-00.k1ed866.mongodb.net","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:10:48"}
+{"level":"info","message":"Server running on port 5501","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:10:48"}
+{"level":"info","message":"API Documentation: http://localhost:5501/api-docs","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:10:48"}
+{"level":"info","message":"Environment: development","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:10:48"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:11:21"}
+{"level":"info","message":"User logged in: minh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:11:29"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:12:05"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:12:17"}
+{"level":"info","message":"Admin logged in: admin","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:12:31"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:12:46"}
+{"level":"info","message":"User logged in: dila","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:14:16"}
+{"level":"info","message":"User logged in: ducminh","service":"ldd-phone-store-api","timestamp":"2025-09-13 02:14:58"}

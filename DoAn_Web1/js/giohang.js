@@ -40,7 +40,7 @@ function addProductToTable(user) {
 		`;
     table.innerHTML = s;
     return;
-  } else if (user.products.length == 0) {
+  } else if (!user.products || user.products.length == 0) {
     s += `
 			<tr>
 				<td colspan="7"> 
@@ -59,7 +59,8 @@ function addProductToTable(user) {
     var masp = user.products[i].ma;
     var soluongSp = user.products[i].soluong;
     var p = timKiemTheoMa(list_products, masp);
-    var price = p.promo.name == "giareonline" ? p.promo.value : p.price;
+    if (!p) continue; // Skip if product not found
+    var price = (p.promo && p.promo.name == "giareonline") ? p.promo.value : p.price;
     var thoigian = new Date(user.products[i].date).toLocaleString();
     var thanhtien = stringToNum(price) * soluongSp;
 
@@ -148,7 +149,7 @@ function thanhToan() {
     return;
   }
 
-  if (!currentuser.products.length) {
+  if (!currentuser.products || !currentuser.products.length) {
     addAlertBox(
       "Không có mặt hàng nào cần thanh toán !!",
       "#ffb400",
@@ -176,7 +177,7 @@ function thanhToan() {
 }
 
 function xoaHet() {
-  if (currentuser.products.length) {
+  if (currentuser.products && currentuser.products.length) {
     if (window.confirm("Bạn có chắc chắn muốn xóa hết sản phẩm trong giỏ !!")) {
       currentuser.products = [];
       capNhatMoiThu();
