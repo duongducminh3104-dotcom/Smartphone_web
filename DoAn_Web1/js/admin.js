@@ -20,7 +20,11 @@ window.onload = function () {
 }
 
 function logOutAdmin() {
-    window.localStorage.removeItem('admin');
+    try {
+        window.localStorage.removeItem('JWT');
+        window.localStorage.removeItem('admin');
+        window.localStorage.removeItem('CurrentUser');
+    } catch(_) {}
 }
 
 function getListRandomColor(length) {

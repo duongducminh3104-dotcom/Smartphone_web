@@ -1024,6 +1024,94 @@
               MicroUSB: "MicroSD, hỗ trợ tối đa 512 GB",
               Battery: "3300 mAh",
             },
+            {
+              ProductID: 23,
+              Name: "iPhone 8 Plus 64GB",
+              Company: "Apple",
+              MaSP: "App4",
+              Img: "https://cdn.tgdd.vn/Products/Images/42/114110/iphone-8-plus-hh-600x600.jpg",
+              Price: "20.990.000",
+              PriceNumeric: 20990000,
+              Star: 5,
+              RateCount: 230,
+              PromoName: "tragop",
+              PromoValue: "0",
+              Screen: "LED-backlit IPS LCD, 5.5'', Retina HD",
+              OS: "iOS 11",
+              Camera: "2 camera 12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A11 Bionic 6 nhân",
+              RAM: "3 GB",
+              ROM: "64 GB",
+              MicroUSB: "Không",
+              Battery: "2691 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 24,
+              Name: "iPhone 8 Plus 256GB",
+              Company: "Apple",
+              MaSP: "App5",
+              Img: "https://cdn.tgdd.vn/Products/Images/42/114114/iphone-8-plus-256gb-red-600x600.jpg",
+              Price: "25.790.000",
+              PriceNumeric: 25790000,
+              Star: 5,
+              RateCount: 16,
+              PromoName: "giamgia",
+              PromoValue: "500.000",
+              Screen: "LED-backlit IPS LCD, 5.5'', Retina HD",
+              OS: "iOS 11",
+              Camera: "2 camera 12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A11 Bionic 6 nhân",
+              RAM: "3 GB",
+              ROM: "256 GB",
+              MicroUSB: "Không",
+              Battery: "2691 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 25,
+              Name: "iPhone Xr 64GB",
+              Company: "Apple",
+              MaSP: "App6",
+              Img: "https://cdn.tgdd.vn/Products/Images/42/190325/iphone-xr-black-400x460.png",
+              Price: "22.990.000",
+              PriceNumeric: 22990000,
+              Star: 4,
+              RateCount: 5,
+              PromoName: "giareonline",
+              PromoValue: "19.990.000",
+              Screen: "IPS LCD, 6.1'', IPS LCD, 16 triệu màu",
+              OS: "iOS 12",
+              Camera: "12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A12 Bionic 6 nhân",
+              RAM: "3 GB",
+              ROM: "64 GB",
+              MicroUSB: "Không",
+              Battery: "2942 mAh, có sạc nhanh",
+            },
+            {
+              ProductID: 26,
+              Name: "iPhone Xr 128GB",
+              Company: "Apple",
+              MaSP: "App7",
+              Img: "https://cdn.tgdd.vn/Products/Images/42/191483/iphone-xr-128gb-red-600x600.jpg",
+              Price: "24.990.000",
+              PriceNumeric: 24990000,
+              Star: 0,
+              RateCount: 0,
+              PromoName: "giareonline",
+              PromoValue: "22.990.000",
+              Screen: "IPS LCD, 6.1'', IPS LCD, 16 triệu màu",
+              OS: "iOS 12",
+              Camera: "12 MP",
+              CameraFront: "7 MP",
+              CPU: "Apple A12 Bionic 6 nhân",
+              RAM: "3 GB",
+              ROM: "128 GB",
+              MicroUSB: "Không",
+              Battery: "2942 mAh, có sạc nhanh",
+            },
           ];
         }
 
@@ -1058,7 +1146,12 @@
           try {
             const response = await this.getAIResponse(message);
             this.hideTyping();
-            this.addMessage(response.text, "bot", response.phones);
+            this.addMessage(
+              response.text,
+              "bot",
+              response.phones,
+              response.isComparison
+            );
           } catch (error) {
             this.hideTyping();
             console.error("Error details:", error);
@@ -1073,17 +1166,24 @@
           }
         }
 
-        addMessage(text, type, phones = null) {
+        addMessage(text, type, phones = null, isComparison = false) {
           const messageDiv = document.createElement("div");
           messageDiv.className = `message ${type}`;
 
           if (phones && phones.length > 0) {
-            messageDiv.innerHTML = `
+            if (isComparison && phones.length === 2) {
+              messageDiv.innerHTML = `
+                              <div>${text}</div>
+                              ${this.createCompareCard(phones[0], phones[1])}
+                          `;
+            } else {
+              messageDiv.innerHTML = `
                               <div>${text}</div>
                               ${phones
                                 .map((phone) => this.createPhoneCard(phone))
                                 .join("")}
                           `;
+            }
           } else {
             messageDiv.textContent = text;
           }
@@ -1471,7 +1571,7 @@
                 )
                   return true;
 
-                // Tìm theo từ khóa hãng
+                // Tìm theo từ khóa hãng - Cải thiện logic tìm iPhone
                 if (
                   searchTerms.includes("samsung") &&
                   phone.Company === "Samsung"
@@ -1480,6 +1580,8 @@
                 if (searchTerms.includes("iphone") && phone.Company === "Apple")
                   return true;
                 if (searchTerms.includes("apple") && phone.Company === "Apple")
+                  return true;
+                if (searchTerms.includes("ipad") && phone.Company === "Apple")
                   return true;
                 if (
                   searchTerms.includes("xiaomi") &&
@@ -1516,12 +1618,43 @@
                   );
                 }
 
-                // Tìm theo khoảng giá cụ thể
+                // Tìm theo khoảng giá cụ thể - Cải thiện logic cho iPhone
                 const priceMatches = searchTerms.match(
                   /(\d+)\s*(triệu|tr|million)/
                 );
                 if (priceMatches) {
                   const priceLimit = parseInt(priceMatches[1]) * 1000000;
+
+                  // Nếu tìm iPhone với giá cụ thể, ưu tiên iPhone
+                  if (
+                    searchTerms.includes("iphone") ||
+                    searchTerms.includes("apple")
+                  ) {
+                    if (phone.Company === "Apple") {
+                      if (
+                        searchTerms.includes("dưới") ||
+                        searchTerms.includes("dười") ||
+                        searchTerms.includes("under")
+                      ) {
+                        return phone.PriceNumeric < priceLimit;
+                      }
+                      if (
+                        searchTerms.includes("trên") ||
+                        searchTerms.includes("trện") ||
+                        searchTerms.includes("over")
+                      ) {
+                        return phone.PriceNumeric > priceLimit;
+                      }
+                      // Nếu chỉ nói "iPhone 10 triệu" thì tìm trong khoảng +/- 2 triệu
+                      return (
+                        phone.PriceNumeric >= priceLimit - 2000000 &&
+                        phone.PriceNumeric <= priceLimit + 2000000
+                      );
+                    }
+                    return false; // Chỉ trả về iPhone nếu yêu cầu iPhone
+                  }
+
+                  // Logic tìm giá cho các hãng khác
                   if (
                     searchTerms.includes("dưới") ||
                     searchTerms.includes("dười") ||
@@ -1679,9 +1812,249 @@
           return results;
         }
 
+        findPhonesForComparison(query) {
+          const searchTerms = query.toLowerCase();
+          const results = [];
+
+          // Tìm kiếm cụ thể theo tên model
+          const specificModels = [];
+
+          // Tìm iPhone 7 (bao gồm iPhone 7 Plus)
+          if (searchTerms.includes("iphone 7")) {
+            const iphone7 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Apple" &&
+                p.Name.toLowerCase().includes("iphone 7")
+            );
+            if (iphone7) specificModels.push(iphone7);
+          }
+
+          // vd: Tìm iPhone 8 (bao gồm iPhone 8 Plus)
+          if (searchTerms.includes("iphone 8")) {
+            const iphone8 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Apple" &&
+                p.Name.toLowerCase().includes("iphone 8")
+            );
+            if (iphone8) specificModels.push(iphone8);
+          }
+
+          // Tìm iPhone 8 Plus cụ thể
+          if (searchTerms.includes("iphone 8 plus")) {
+            const iphone8Plus = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Apple" &&
+                p.Name.toLowerCase().includes("iphone 8 plus")
+            );
+            if (iphone8Plus) specificModels.push(iphone8Plus);
+          }
+
+          // Tìm iPhone X
+          if (searchTerms.includes("iphone x")) {
+            const iphoneX = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Apple" &&
+                p.Name.toLowerCase().includes("iphone x") &&
+                !p.Name.toLowerCase().includes("xr")
+            );
+            if (iphoneX) specificModels.push(iphoneX);
+          }
+
+          // Tìm iPhone Xr
+          if (searchTerms.includes("iphone xr")) {
+            const iphoneXr = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Apple" &&
+                p.Name.toLowerCase().includes("iphone xr")
+            );
+            if (iphoneXr) specificModels.push(iphoneXr);
+          }
+
+          // Tìm Samsung Galaxy A8
+          if (
+            searchTerms.includes("galaxy a8") ||
+            searchTerms.includes("samsung a8")
+          ) {
+            const galaxyA8 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Samsung" &&
+                p.Name.toLowerCase().includes("galaxy a8")
+            );
+            if (galaxyA8) specificModels.push(galaxyA8);
+          }
+
+          // Tìm Samsung Galaxy J8
+          if (
+            searchTerms.includes("galaxy j8") ||
+            searchTerms.includes("samsung j8")
+          ) {
+            const galaxyJ8 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Samsung" &&
+                p.Name.toLowerCase().includes("galaxy j8")
+            );
+            if (galaxyJ8) specificModels.push(galaxyJ8);
+          }
+
+          // Tìm Samsung Galaxy J4
+          if (
+            searchTerms.includes("galaxy j4") ||
+            searchTerms.includes("samsung j4")
+          ) {
+            const galaxyJ4 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Samsung" &&
+                p.Name.toLowerCase().includes("galaxy j4")
+            );
+            if (galaxyJ4) specificModels.push(galaxyJ4);
+          }
+
+          // Tìm Oppo F9
+          if (searchTerms.includes("oppo f9")) {
+            const oppoF9 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Oppo" && p.Name.toLowerCase().includes("oppo f9")
+            );
+            if (oppoF9) specificModels.push(oppoF9);
+          }
+
+          // Tìm Xiaomi Mi 8
+          if (
+            searchTerms.includes("xiaomi mi 8") ||
+            searchTerms.includes("mi 8")
+          ) {
+            const xiaomiMi8 = this.phoneDatabase.find(
+              (p) =>
+                p.Company === "Xiaomi" && p.Name.toLowerCase().includes("mi 8")
+            );
+            if (xiaomiMi8) specificModels.push(xiaomiMi8);
+          }
+
+          // Nếu tìm thấy ít nhất 2 model cụ thể, trả về chúng
+          if (specificModels.length >= 2) {
+            return specificModels.slice(0, 2);
+          }
+
+          // Nếu chỉ tìm thấy 1 model cụ thể, tìm thêm 1 model khác cùng hãng hoặc phổ biến
+          if (specificModels.length === 1) {
+            const foundPhone = specificModels[0];
+
+            // Tìm model khác cùng hãng
+            const sameBrand = this.phoneDatabase.find(
+              (p) =>
+                p.Company === foundPhone.Company && p.Name !== foundPhone.Name
+            );
+            if (sameBrand) {
+              return [foundPhone, sameBrand];
+            }
+
+            // Nếu không có cùng hãng, lấy 1 model phổ biến khác
+            const popularPhone = this.phoneDatabase
+              .filter((p) => p.Name !== foundPhone.Name)
+              .sort(
+                (a, b) =>
+                  (b.Star || 0) * (b.RateCount || 1) -
+                  (a.Star || 0) * (a.RateCount || 1)
+              )[0];
+
+            if (popularPhone) {
+              return [foundPhone, popularPhone];
+            }
+          }
+
+          // Tìm theo hãng chung nếu không tìm thấy model cụ thể
+          if (searchTerms.includes("iphone") || searchTerms.includes("apple")) {
+            const iphones = this.phoneDatabase.filter(
+              (p) =>
+                p.Company === "Apple" && p.Name.toLowerCase().includes("iphone")
+            );
+            if (iphones.length >= 2) {
+              return iphones.slice(0, 2);
+            }
+          }
+
+          if (searchTerms.includes("samsung")) {
+            const samsungs = this.phoneDatabase.filter(
+              (p) => p.Company === "Samsung"
+            );
+            if (samsungs.length >= 2) {
+              return samsungs.slice(0, 2);
+            }
+          }
+
+          // Cuối cùng, lấy 2 điện thoại phổ biến nhất
+          const popularPhones = this.phoneDatabase
+            .filter((p) => p.Star > 0 || p.RateCount > 0)
+            .sort(
+              (a, b) =>
+                (b.Star || 0) * (b.RateCount || 1) -
+                (a.Star || 0) * (a.RateCount || 1)
+            )
+            .slice(0, 2);
+
+          return popularPhones.length >= 2
+            ? popularPhones
+            : this.phoneDatabase.slice(0, 2);
+        }
+
+        extractRequestedModels(query) {
+          const searchTerms = query.toLowerCase();
+          const models = [];
+
+          // Extract specific model names from the query
+          if (searchTerms.includes("iphone 7")) models.push("iPhone 7");
+          if (searchTerms.includes("iphone 8")) models.push("iPhone 8");
+          if (searchTerms.includes("iphone 8 plus"))
+            models.push("iPhone 8 Plus");
+          if (searchTerms.includes("iphone x")) models.push("iPhone X");
+          if (searchTerms.includes("iphone xr")) models.push("iPhone Xr");
+          if (searchTerms.includes("galaxy a8")) models.push("Galaxy A8");
+          if (searchTerms.includes("galaxy j8")) models.push("Galaxy J8");
+          if (searchTerms.includes("galaxy j4")) models.push("Galaxy J4");
+          if (searchTerms.includes("oppo f9")) models.push("Oppo F9");
+          if (searchTerms.includes("mi 8")) models.push("Mi 8");
+
+          return models;
+        }
+
         getDemoResponse(userMessage, relevantPhones) {
           try {
             const searchTerms = userMessage.toLowerCase();
+
+            // Xử lý yêu cầu so sánh điện thoại
+            if (
+              searchTerms.includes("so sánh") ||
+              searchTerms.includes("so sanh") ||
+              searchTerms.includes("compare") ||
+              searchTerms.includes("khác nhau") ||
+              searchTerms.includes("khac nhau")
+            ) {
+              // Tìm 2 điện thoại để so sánh
+              const phonesToCompare = this.findPhonesForComparison(searchTerms);
+              if (phonesToCompare.length >= 2) {
+                // Kiểm tra xem có phải là model cụ thể được yêu cầu không
+                const requestedModels =
+                  this.extractRequestedModels(searchTerms);
+                let responseText;
+
+                if (requestedModels.length >= 2) {
+                  responseText = `Đây là bảng so sánh chi tiết giữa ${phonesToCompare[0].Name} và ${phonesToCompare[1].Name} theo yêu cầu của bạn:`;
+                } else {
+                  responseText = `Đây là bảng so sánh chi tiết giữa ${phonesToCompare[0].Name} và ${phonesToCompare[1].Name}:`;
+                }
+
+                return {
+                  text: responseText,
+                  phones: phonesToCompare.slice(0, 2),
+                  isComparison: true,
+                };
+              } else {
+                return {
+                  text: "Tôi có thể giúp bạn so sánh 2 điện thoại. Bạn muốn so sánh điện thoại nào? Ví dụ: 'So sánh iPhone 7 Plus và iPhone X' hoặc 'So sánh iPhone X và Samsung Galaxy A8'",
+                  phones: [],
+                };
+              }
+            }
 
             // Xử lý các câu chào hỏi
             if (
@@ -1691,7 +2064,7 @@
               searchTerms.includes("xin chào")
             ) {
               return {
-                text: "Chào bạn! Tôi là AI tư vấn viên điện thoại. Tôi có thể giúp bạn tìm kiếm điện thoại phù hợp với nhu cầu và ngân sách. Bạn đang tìm loại điện thoại như thế nào? Ví dụ: chụp ảnh đẹp, chơi game, giá rẻ, hay có thương hiệu ưa thích không?",
+                text: "Chào bạn! Tôi là AI tư vấn viên điện thoại. Tôi có thể giúp bạn tìm kiếm điện thoại phù hợp với nhu cầu và ngân sách, so sánh các model khác nhau. Bạn đang tìm loại điện thoại như thế nào? Ví dụ: chụp ảnh đẹp, chơi game, giá rẻ, hay có thương hiệu ưa thích không?",
                 phones: [],
               };
             }
@@ -1750,8 +2123,18 @@
       📷 **Tính năng**: camera đẹp, chơi game, pin lâu, màn hình lớn
       🎯 **Khuyến mãi**: giảm giá, trả góp
       💻 **Hệ điều hành**: Android, iOS
+      🔍 **So sánh**: so sánh 2 điện thoại với nhau
 
-      Ví dụ: "Tôi muốn điện thoại Samsung giá dưới 10 triệu" hoặc "Điện thoại chụp ảnh đẹp tầm trung"`,
+      **Ví dụ tìm kiếm:**
+      • "Tôi muốn điện thoại Samsung giá dưới 10 triệu"
+      • "iPhone khoảng 10 triệu"
+      • "Điện thoại chụp ảnh đẹp tầm trung"
+      
+      **Ví dụ so sánh:**
+      • "So sánh iPhone 7 Plus và iPhone 8 Plus"
+      • "So sánh iPhone X và iPhone Xr"
+      • "So sánh iPhone X và Samsung Galaxy A8"
+      • "So sánh điện thoại chụp ảnh đẹp nhất"`,
                 phones: [],
               };
             }
@@ -1805,6 +2188,26 @@
               };
             }
 
+            // Xử lý yêu cầu iPhone cụ thể
+            if (searchTerms.includes("iphone") && relevantPhones.length > 0) {
+              const iphones = relevantPhones.filter(
+                (p) => p.Company === "Apple"
+              );
+              if (iphones.length > 0) {
+                return {
+                  text: "Đây là những iPhone phù hợp với yêu cầu của bạn:",
+                  phones: iphones.slice(0, 3),
+                };
+              } else {
+                return {
+                  text: "Xin lỗi, hiện tại chúng tôi không có iPhone nào phù hợp với yêu cầu của bạn. Bạn có thể xem các iPhone khác có sẵn:",
+                  phones: this.phoneDatabase
+                    .filter((p) => p.Company === "Apple")
+                    .slice(0, 3),
+                };
+              }
+            }
+
             // Nếu có sản phẩm phù hợp
             if (relevantPhones.length > 0) {
               const responses = [
@@ -1828,11 +2231,17 @@
             return {
               text: `Xin lỗi, tôi chưa hiểu rõ yêu cầu của bạn. Bạn có thể nói cụ thể hơn được không?
 
-      Ví dụ:
+      **Ví dụ tìm kiếm:**
       • "Tôi cần điện thoại chụp ảnh đẹp giá dưới 10 triệu"
       • "Gợi ý điện thoại Samsung tầm trung"
+      • "iPhone khoảng 10 triệu"
       • "Điện thoại nào pin lâu nhất?"
-      • "iPhone giá rẻ nhất là gì?"
+
+      **Ví dụ so sánh:**
+      • "So sánh iPhone 7 Plus và iPhone 8 Plus"
+      • "So sánh iPhone X và iPhone Xr"
+      • "So sánh iPhone X và Samsung Galaxy A8"
+      • "So sánh điện thoại chụp ảnh đẹp nhất"
 
       Hoặc gõ "giúp" để xem hướng dẫn chi tiết!`,
               phones: [],

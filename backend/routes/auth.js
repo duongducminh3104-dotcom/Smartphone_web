@@ -1,5 +1,6 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const User = require("../models/User");
 const Admin = require("../models/Admin");
 const { protect } = require("../middleware/auth");
@@ -81,6 +82,7 @@ router.post("/register", validate(userSchemas.register), async (req, res) => {
     });
 
     logger.info(`New user registered: ${username}`);
+
 
     res.status(201).json({
       success: true,
@@ -390,5 +392,6 @@ router.put(
     }
   }
 );
+
 
 module.exports = router;

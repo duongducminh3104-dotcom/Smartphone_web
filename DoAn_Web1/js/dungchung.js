@@ -1,7 +1,7 @@
 var adminInfo = [
   {
     username: "admin",
-    pass: "adadad",
+    pass: "admin123",
   },
 ];
 
@@ -270,7 +270,11 @@ function signUp(form) {
 }
 
 function logOut() {
-  window.localStorage.removeItem("CurrentUser");
+  try {
+    window.localStorage.removeItem("JWT");
+    window.localStorage.removeItem("CurrentUser");
+    window.localStorage.removeItem("admin");
+  } catch(_) {}
   location.reload();
 }
 
@@ -678,7 +682,6 @@ function addContainTaiKhoan() {
                             <input name="pass" type="password" required autocomplete="off" />
                         </div> <!-- pass -->
 
-                        <p class="forgot"><a href="#">Quên mật khẩu?</a></p>
 
                         <button type="submit" class="button button-block" />Tiếp tục</button>
 
